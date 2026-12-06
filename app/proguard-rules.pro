@@ -1,0 +1,2 @@
+-keep class com.remote.haiertv.data.** { *; }
+-dontwarn org.conscrypt.**

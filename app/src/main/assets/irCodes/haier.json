@@ -1,0 +1,1071 @@
+{
+ "brand": "Haier",
+ "source": "Flipper-IRDB (Lucaslhm/Flipper-IRDB: TVs/Haier, _Converted_/IR_Plus/H/HAIER). D-pad mapped by grid position around OK; Set 4 arrows/colours corrected to the standard NEC address-0x04 table.",
+ "sets": [
+  {
+   "name": "Set 1 \u00b7 Haier HTR-A18M",
+   "keys": {
+    "POWER": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 16
+    },
+    "INPUT": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 13
+    },
+    "SLEEP": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 7
+    },
+    "NUM_1": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 14
+    },
+    "NUM_2": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 15
+    },
+    "NUM_3": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 12
+    },
+    "NUM_4": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 18
+    },
+    "NUM_5": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 19
+    },
+    "NUM_6": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 1
+    },
+    "NUM_7": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 22
+    },
+    "NUM_8": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 23
+    },
+    "NUM_9": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 20
+    },
+    "INFO": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 17
+    },
+    "NUM_0": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 27
+    },
+    "DOT": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 24
+    },
+    "VOL_UP": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 0
+    },
+    "UP": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 9
+    },
+    "CH_UP": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 21
+    },
+    "LEFT": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 10
+    },
+    "OK": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 11
+    },
+    "RIGHT": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 8
+    },
+    "VOL_DOWN": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 3
+    },
+    "DOWN": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 29
+    },
+    "CH_DOWN": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 25
+    },
+    "RECALL": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 26
+    },
+    "MENU": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 6
+    },
+    "BACK": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 4
+    },
+    "AUDIO": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 31
+    },
+    "GUIDE": {
+     "protocol": "NEC",
+     "address": 0,
+     "command": 5
+    }
+   }
+  },
+  {
+   "name": "Set 2 \u00b7 Haier HTR-273W",
+   "keys": {
+    "POWER": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 8
+    },
+    "INPUT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 11
+    },
+    "MUTE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 9
+    },
+    "NUM_1": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 17
+    },
+    "NUM_2": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 18
+    },
+    "NUM_3": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 19
+    },
+    "NUM_4": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 20
+    },
+    "NUM_5": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 21
+    },
+    "NUM_6": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 22
+    },
+    "NUM_7": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 23
+    },
+    "NUM_8": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 24
+    },
+    "NUM_9": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 25
+    },
+    "RECALL": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 26
+    },
+    "NUM_0": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 16
+    },
+    "DOT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 76
+    },
+    "VOL_UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 2
+    },
+    "UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 64
+    },
+    "CH_UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 0
+    },
+    "LEFT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 7
+    },
+    "OK": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 68
+    },
+    "RIGHT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 6
+    },
+    "VOL_DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 3
+    },
+    "DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 65
+    },
+    "CH_DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 1
+    },
+    "MENU": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 67
+    },
+    "BACK": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 91
+    },
+    "INFO": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 170
+    },
+    "AUDIO": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 10
+    },
+    "SLEEP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 14
+    },
+    "SUBTITLE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 57
+    },
+    "CH_LIST": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 75
+    },
+    "GUIDE": {
+     "protocol": "RAW",
+     "frequency": 38000,
+     "pattern": [
+      4497,
+      4497,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      46596
+     ]
+    },
+    "BLUE": {
+     "protocol": "RAW",
+     "frequency": 38000,
+     "pattern": [
+      4455,
+      4455,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      547,
+      547,
+      1667,
+      547,
+      1667,
+      547,
+      46195
+     ]
+    },
+    "GREEN": {
+     "protocol": "RAW",
+     "frequency": 38000,
+     "pattern": [
+      4497,
+      4497,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      46596
+     ]
+    },
+    "RED": {
+     "protocol": "RAW",
+     "frequency": 38000,
+     "pattern": [
+      4497,
+      4497,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      46570
+     ]
+    },
+    "YELLOW": {
+     "protocol": "RAW",
+     "frequency": 38000,
+     "pattern": [
+      4497,
+      4497,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      552,
+      552,
+      1683,
+      552,
+      1683,
+      552,
+      46596
+     ]
+    },
+    "MEDIA": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 99
+    },
+    "NETFLIX": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 102
+    },
+    "PREV": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 210
+    },
+    "PLAY_PAUSE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 176
+    },
+    "NEXT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 213
+    },
+    "REWIND": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 211
+    },
+    "STOP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 177
+    },
+    "FORWARD": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 212
+    }
+   }
+  },
+  {
+   "name": "Set 3 \u00b7 Haier HTR-040",
+   "keys": {
+    "POWER": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 53295
+    },
+    "NUM_1": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 255
+    },
+    "NUM_2": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 32895
+    },
+    "NUM_3": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 16575
+    },
+    "NUM_4": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 49215
+    },
+    "NUM_5": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 8415
+    },
+    "NUM_6": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 41055
+    },
+    "NUM_7": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 24735
+    },
+    "NUM_8": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 57375
+    },
+    "NUM_9": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 4335
+    },
+    "INPUT": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 61455
+    },
+    "NUM_0": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 36975
+    },
+    "DOT": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 20655
+    },
+    "BACK": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 18615
+    },
+    "CH_UP": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 39015
+    },
+    "UP": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 33915
+    },
+    "VOL_UP": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 55335
+    },
+    "LEFT": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 25755
+    },
+    "OK": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 14535
+    },
+    "RIGHT": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 9435
+    },
+    "CH_DOWN": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 6375
+    },
+    "DOWN": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 50235
+    },
+    "VOL_DOWN": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 22695
+    },
+    "RED": {
+     "protocol": "NECext",
+     "address": 4112,
+     "command": 59415
+    }
+   }
+  },
+  {
+   "name": "Set 4 \u00b7 Haier L42C1180",
+   "keys": {
+    "POWER": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 8
+    },
+    "OK": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 68
+    },
+    "CH_UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 0
+    },
+    "CH_DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 1
+    },
+    "VOL_UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 2
+    },
+    "VOL_DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 3
+    },
+    "UP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 64
+    },
+    "DOWN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 65
+    },
+    "RIGHT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 6
+    },
+    "LEFT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 7
+    },
+    "INPUT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 11
+    },
+    "MENU": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 67
+    },
+    "MUTE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 9
+    },
+    "BACK": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 91
+    },
+    "RECALL": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 26
+    },
+    "SUBTITLE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 57
+    },
+    "NUM_1": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 17
+    },
+    "NUM_2": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 18
+    },
+    "NUM_3": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 19
+    },
+    "NUM_4": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 20
+    },
+    "NUM_5": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 21
+    },
+    "NUM_6": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 22
+    },
+    "NUM_7": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 23
+    },
+    "NUM_8": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 24
+    },
+    "NUM_9": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 25
+    },
+    "NUM_0": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 16
+    },
+    "DOT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 76
+    },
+    "SLEEP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 14
+    },
+    "PLAY_PAUSE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 176
+    },
+    "STOP": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 177
+    },
+    "REWIND": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 211
+    },
+    "FORWARD": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 212
+    },
+    "PREV": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 210
+    },
+    "NEXT": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 213
+    },
+    "AUDIO": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 10
+    },
+    "MEDIA": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 46
+    },
+    "INFO": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 170
+    },
+    "GUIDE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 169
+    },
+    "CH_LIST": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 75
+    },
+    "RED": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 114
+    },
+    "GREEN": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 113
+    },
+    "YELLOW": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 99
+    },
+    "BLUE": {
+     "protocol": "NEC",
+     "address": 4,
+     "command": 97
+    }
+   }
+  }
+ ]
+}
