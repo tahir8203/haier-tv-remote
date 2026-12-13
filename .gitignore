@@ -14,3 +14,4 @@ local.properties
 *.iml
 .DS_Store
 captures/
+build-log.txt

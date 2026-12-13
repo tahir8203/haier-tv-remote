@@ -28,6 +28,8 @@ fun HomeScreen(
     onAddWifi: (adb: Boolean) -> Unit,
     onAddIr: () -> Unit,
     onSettings: () -> Unit,
+    onOpenProjector: () -> Unit,
+    onAddProjector: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
 ) {
     val tvs by vm.tvs.collectAsStateWithLifecycle()
@@ -69,12 +71,17 @@ fun HomeScreen(
                         BigAction(Icons.Default.SettingsRemote, "Set up IR remote", "Point your phone at the TV and find the working code set") { onAddIr() }
                     }
                 }
+                item {
+                    if (tvs.none { it.isProjector }) {
+                        BigAction(Icons.Default.Videocam, "Epson projector remote", "Control your projector by IR or over LAN / Wi-Fi (no pointing)") { onAddProjector() }
+                    }
+                }
                 if (tvs.isEmpty()) item {
                     BigAction(Icons.Default.Wifi, "Connect over Wi-Fi", "For Haier Android TV / Google TV on the same network") { onAddWifi(false) }
                 } else {
-                    item { Text("My TVs", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
+                    item { Text("My devices", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
                     items(tvs, key = { it.id }) { tv ->
-                        TvCard(tv, selected = active?.id == tv.id, onClick = { vm.open(tv, onOpenRemote) }, onDelete = { confirmDelete = tv })
+                        TvCard(tv, selected = active?.id == tv.id, onClick = { vm.open(tv, if (tv.isProjector) onOpenProjector else onOpenRemote) }, onDelete = { confirmDelete = tv })
                     }
                 }
             }
@@ -82,7 +89,7 @@ fun HomeScreen(
         ExtendedFloatingActionButton(
             onClick = { showAdd = true },
             icon = { Icon(Icons.Default.Add, null) },
-            text = { Text("Add TV") },
+            text = { Text("Add device") },
             modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
         )
     }
@@ -90,10 +97,11 @@ fun HomeScreen(
     if (showAdd) {
         ModalBottomSheet(onDismissRequest = { showAdd = false }) {
             Column(Modifier.padding(16.dp, 0.dp, 16.dp, 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Add a TV", style = MaterialTheme.typography.titleLarge)
+                Text("Add a device", style = MaterialTheme.typography.titleLarge)
                 BigAction(Icons.Default.Wifi, "Wi-Fi scan", "Haier Android TV / Google TV — pair with on-screen code") { showAdd = false; onAddWifi(false) }
                 BigAction(Icons.Default.SettingsRemote, "IR setup", "Any Haier TV — needs a phone with IR blaster") { showAdd = false; onAddIr() }
                 BigAction(Icons.Default.DeveloperMode, "ADB over network", "Older Haier smart TVs with developer mode (port 5555)") { showAdd = false; onAddWifi(true) }
+                BigAction(Icons.Default.Videocam, "Epson projector", "IR blaster or LAN/Wi-Fi control (ESC/VP.net)") { showAdd = false; onAddProjector() }
             }
         }
     }
@@ -110,7 +118,12 @@ fun HomeScreen(
 
 @Composable
 private fun TvCard(tv: TvDevice, selected: Boolean, onClick: () -> Unit, onDelete: () -> Unit) {
-    val icon = when (tv.mode) { "IR" -> Icons.Default.SettingsRemote; "ADB" -> Icons.Default.DeveloperMode; else -> Icons.Default.Tv }
+    val icon = when {
+        tv.isProjector -> Icons.Default.Videocam
+        tv.mode == "IR" -> Icons.Default.SettingsRemote
+        tv.mode == "ADB" -> Icons.Default.DeveloperMode
+        else -> Icons.Default.Tv
+    }
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -121,7 +134,8 @@ private fun TvCard(tv: TvDevice, selected: Boolean, onClick: () -> Unit, onDelet
             Column(Modifier.weight(1f)) {
                 Text(tv.name, fontWeight = FontWeight.SemiBold)
                 Text(
-                    when (tv.mode) { "IR" -> "Infrared"; "ADB" -> "ADB · ${tv.host}"; else -> "Wi-Fi · ${tv.host}" },
+                    (if (tv.isProjector) "Projector · " else "") +
+                        when (tv.mode) { "IR" -> "Infrared"; "ADB" -> "ADB · ${tv.host}"; else -> (if (tv.isProjector) "LAN · " else "Wi-Fi · ") + tv.host },
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

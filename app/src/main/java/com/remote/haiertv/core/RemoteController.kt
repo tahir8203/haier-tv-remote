@@ -41,7 +41,7 @@ class RemoteController @Inject constructor(
 
     fun setMode(m: ControlMode) {
         _mode.value = m
-        val tv = _activeTv.value
+        val tv = _activeTv.value?.takeUnless { it.isProjector }
         when (m) {
             ControlMode.WIFI -> { adb.disconnect(); if (tv != null && tv.host.isNotBlank()) atv.connect(tv.host) }
             ControlMode.ADB -> atv.disconnect()
@@ -52,6 +52,11 @@ class RemoteController @Inject constructor(
     suspend fun select(tv: TvDevice) {
         _activeTv.value = tv
         settings.setActiveTv(tv.id)
+        if (tv.isProjector) {
+            // Projectors are driven by ProjectorController; stop any TV network session.
+            atv.disconnect(); adb.disconnect()
+            return
+        }
         val m = runCatching { ControlMode.valueOf(tv.mode) }.getOrDefault(ControlMode.IR)
         if (m == ControlMode.IR) settings.setIrSet(tv.irSetIndex)
         _mode.value = m

@@ -11,7 +11,11 @@ import androidx.room.Query
 import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
 
-/** A saved TV. mode = "IR", "WIFI" (Android TV Remote v2) or "ADB". */
+/**
+ * A saved device. kind = "TV" (Haier TV) or "PROJECTOR" (Epson projector).
+ * mode = "IR", "WIFI" (TV: Android TV Remote v2; projector: ESC/VP.net LAN control) or "ADB".
+ * password = projector LAN password (empty if none).
+ */
 @Entity(tableName = "tvs")
 data class TvDevice(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -21,7 +25,16 @@ data class TvDevice(
     val irSetIndex: Int = 0,
     val paired: Boolean = false,
     val lastUsed: Long = System.currentTimeMillis(),
-)
+    val kind: String = KIND_TV,
+    val password: String = "",
+) {
+    val isProjector get() = kind == KIND_PROJECTOR
+
+    companion object {
+        const val KIND_TV = "TV"
+        const val KIND_PROJECTOR = "PROJECTOR"
+    }
+}
 
 @Dao
 interface TvDao {
@@ -44,7 +57,15 @@ interface TvDao {
     suspend fun deleteAll()
 }
 
-@Database(entities = [TvDevice::class], version = 1, exportSchema = false)
+@Database(entities = [TvDevice::class], version = 2, exportSchema = false)
 abstract class TvDatabase : RoomDatabase() {
     abstract fun tvDao(): TvDao
+}
+
+/** v1 -> v2: projector support (keeps saved TVs). */
+val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
+    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE tvs ADD COLUMN kind TEXT NOT NULL DEFAULT 'TV'")
+        db.execSQL("ALTER TABLE tvs ADD COLUMN password TEXT NOT NULL DEFAULT ''")
+    }
 }

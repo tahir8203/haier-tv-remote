@@ -39,6 +39,7 @@ class MainViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val dao: TvDao,
     val controller: RemoteController,
+    private val projector: com.remote.haiertv.projector.ProjectorController,
 ) : ViewModel() {
     val theme = settings.theme.stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.DARK)
     val messages = controller.messages
@@ -46,7 +47,7 @@ class MainViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val id = settings.activeTvId.first()
-            if (id > 0) dao.get(id)?.let { controller.select(it) }
+            if (id > 0) dao.get(id)?.let { if (it.isProjector) projector.select(it) else controller.select(it) }
         }
     }
 }
@@ -55,6 +56,7 @@ class MainViewModel @Inject constructor(
 class HomeViewModel @Inject constructor(
     private val dao: TvDao,
     val controller: RemoteController,
+    private val projector: com.remote.haiertv.projector.ProjectorController,
 ) : ViewModel() {
     val tvs = dao.observeAll().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val mode = controller.mode
@@ -63,7 +65,7 @@ class HomeViewModel @Inject constructor(
     fun open(tv: TvDevice, then: () -> Unit) = viewModelScope.launch {
         val updated = tv.copy(lastUsed = System.currentTimeMillis())
         dao.upsert(updated)
-        controller.select(updated)
+        if (updated.isProjector) projector.select(updated) else controller.select(updated)
         then()
     }
 

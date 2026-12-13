@@ -24,7 +24,7 @@ annotation class AppScope
 object AppModule {
     @Provides @Singleton
     fun db(@ApplicationContext c: Context): TvDatabase =
-        Room.databaseBuilder(c, TvDatabase::class.java, "tvs.db").fallbackToDestructiveMigration(true).build()
+        Room.databaseBuilder(c, TvDatabase::class.java, "tvs.db").addMigrations(com.remote.haiertv.data.MIGRATION_1_2).fallbackToDestructiveMigration(true).build()
 
     @Provides
     fun dao(db: TvDatabase): TvDao = db.tvDao()

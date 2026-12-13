@@ -17,6 +17,20 @@ Copy `HaierTVRemote.apk` to the **phone** (this app runs on the phone, not on th
 * **ADB:** On the TV, enable Developer options → ADB/network debugging. Then Home → *Add TV* → *ADB*, type the IP, and accept the prompt on the TV.
 * **Custom codes:** Settings → Custom codes. Paste `NEC 0x04 0x08`, `NECext 0x1010 0xD02F`, raw microseconds, or Pronto hex for any button.
 
+## Epson projector remote
+
+The app also controls Epson projectors that use the remote shown on the back label as
+"REMOTE CONTROLLER 219863500" (EB-5xx/6xx/7xx and most EB-X/W/U models). Tap **Add device → Epson projector**.
+
+- **IR mode:** works on phones with an IR blaster. It uses the Epson NECext codes (address 0x5583),
+  taken from real-remote captures in Flipper-IRDB. Every key on the physical remote is included.
+- **LAN mode (no pointing, no IR needed):** the projector must be on the same network as the phone (LAN cable or
+  wireless LAN). The app speaks ESC/VP.net on TCP 3629: Power, sources (HDMI, Computer, USB, LAN, Source Search),
+  Menu, Esc, arrows, Enter, Volume, A/V Mute and Freeze. Other keys fall back to IR if the phone has a blaster.
+  "Find projector on Wi-Fi" scans the local /24 for port 3629, or you can type the IP address
+  (Menu → Network → Network Settings on the projector). If a projector password is set, enter it.
+  To switch the projector on over the network, set **Standby Mode → Communication On**.
+
 ## Project layout
 ```
 app/src/main/assets/irCodes/haier.json   4 Haier IR code sets (from Flipper-IRDB)

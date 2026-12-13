@@ -33,6 +33,8 @@ import com.remote.haiertv.ui.screens.AppsScreen
 import com.remote.haiertv.ui.screens.CustomCodesScreen
 import com.remote.haiertv.ui.screens.HomeScreen
 import com.remote.haiertv.ui.screens.IrSetupScreen
+import com.remote.haiertv.ui.screens.ProjectorRemoteScreen
+import com.remote.haiertv.ui.screens.ProjectorSetupScreen
 import com.remote.haiertv.ui.screens.RemoteScreen
 import com.remote.haiertv.ui.screens.SettingsScreen
 import com.remote.haiertv.ui.screens.TouchpadScreen
@@ -51,6 +53,7 @@ class MainActivity : ComponentActivity() {
 object Routes {
     const val HOME = "home"; const val REMOTE = "remote"; const val TOUCHPAD = "touchpad"
     const val APPS = "apps"; const val SETTINGS = "settings"; const val IR_SETUP = "ir_setup"
+    const val PROJECTOR = "projector"; const val PROJECTOR_SETUP = "projector_setup"
     const val CUSTOM = "custom_codes"; const val WIFI = "wifi_setup?host={host}&adb={adb}"
     fun wifi(host: String = "", adb: Boolean = false) = "wifi_setup?host=$host&adb=$adb"
 }
@@ -82,6 +85,17 @@ private fun App(activity: ComponentActivity) {
                             onAddWifi = { adb -> nav.navigate(Routes.wifi(adb = adb)) },
                             onAddIr = { nav.navigate(Routes.IR_SETUP) },
                             onSettings = { nav.navigate(Routes.SETTINGS) },
+                            onOpenProjector = { nav.navigate(Routes.PROJECTOR) },
+                            onAddProjector = { nav.navigate(Routes.PROJECTOR_SETUP) },
+                        )
+                    }
+                    composable(Routes.PROJECTOR) {
+                        ProjectorRemoteScreen(onBack = { nav.popBackStack() }, onSettings = { nav.navigate(Routes.SETTINGS) })
+                    }
+                    composable(Routes.PROJECTOR_SETUP) {
+                        ProjectorSetupScreen(
+                            onBack = { nav.popBackStack() },
+                            onDone = { nav.navigate(Routes.PROJECTOR) { popUpTo(Routes.HOME) } },
                         )
                     }
                     composable(Routes.REMOTE) {
